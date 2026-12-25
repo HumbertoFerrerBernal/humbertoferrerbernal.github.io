@@ -8,12 +8,14 @@
     --accent-hover: #C9A012; 
     --card-border: #26262e; 
     --nav-bg: #E5B91A; 
+    --accent-text: #E5B91A; 
     --badge-bg: #22222a; 
     --divider-color: #26262e; 
 }
 
 /* MODO CLARO DUAL */ 
 [data-theme="light"] { 
+    --accent-text: #765c00; 
     --bg-color: #f2f2f4;  
     --card-bg: #ffffff;  
     --text-main: #111111; 
@@ -38,8 +40,7 @@ body {
 /* Tipografía */ 
 h1 { font-size: 5rem; font-weight: 900; line-height: 1.1; }  
 h2 { font-size: 55px; font-weight: 900; margin-bottom: 2rem; text-transform: uppercase; } 
-.accent { color: var(--accent); } 
-.glow-text { text-shadow: 0 0 15px rgba(229, 185, 26, 0.4), 0 0 30px rgba(229, 185, 26, 0.2); } 
+.accent { color: var(--accent-text); } 
 .center { text-align: center; } 
 .left { text-align: left; } 
 .section-subtitle {  
@@ -55,9 +56,7 @@ nav {
     padding: 0.9rem 3%;  
     position: fixed; width: 100%; top: 0; z-index: 100; 
     background: #E5B91A !important; 
-    box-shadow: 0 4px 20px rgba(0,0,0,0.15); 
-    border-bottom: 2px solid #C9A012; 
-}
+        }
 
 /* LOGO - SIN SOMBRA DE TEXTO */ 
 .logo a {  
@@ -150,7 +149,7 @@ nav {
     right: 10px; 
     background-color: var(--card-bg); 
     min-width: 200px; 
-    border-radius: 12px; 
+    border-radius: 3px; 
     box-shadow: 0 10px 25px rgba(0,0,0,0.4); 
     border: 1px solid var(--card-border); 
     overflow: hidden; 
@@ -183,18 +182,18 @@ nav {
 .mobile-menu-dropdown a:hover,  
 .mobile-menu-dropdown button:hover { 
     background-color: var(--bg-color); 
-    color: var(--accent); 
+    color: var(--accent-text); 
 }
 
 .dropdown { position: relative; display: inline-block; } 
 .dropdown-content { 
     display: none; position: absolute; background-color: var(--card-bg); min-width: 180px; 
-    box-shadow: 0 8px 16px rgba(0,0,0,0.3); z-index: 1; border-radius: 8px; overflow: hidden; top: 100%; left: 50%; transform: translateX(-50%); 
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3); z-index: 1; border-radius: 3px; overflow: hidden; top: 100%; left: 50%; transform: translateX(-50%); 
     border: 1px solid var(--card-border); 
 }
 .dropdown:hover .dropdown-content { display: block; } 
 .dropdown-content a { color: var(--text-main) !important; text-shadow: none !important; padding: 12px 16px; display: block; border-bottom: 1px solid var(--card-border); font-size: 0.85rem;} 
-.dropdown-content a:hover { background-color: var(--bg-color); color: var(--accent) !important; } 
+.dropdown-content a:hover { background-color: var(--bg-color); color: var(--accent-text) !important; } 
 
 /* Botón CONTACT en el banner (Borde blanco, sin color dentro) */ 
 .btn-contact {  
@@ -203,13 +202,12 @@ nav {
     border: 2px solid #ffffff !important; 
     text-shadow: none !important; 
     padding: 0.45rem 1.4rem;  
-    border-radius: 20px;  
+    border-radius: 3px;  
     transition: all 0.3s ease !important;  
 }
 .btn-contact:hover {  
     background-color: #ffffff !important;  
     color: #E5B91A !important; 
-    box-shadow: 0 0 12px rgba(255,255,255,0.4); 
     text-decoration: none !important; 
 }
 
@@ -266,12 +264,12 @@ nav {
 .showreel-bio p { margin-bottom: 0.8rem; } 
 
 .video-container {  
-    position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px;  
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3); margin-top: 1rem;  
+    position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 3px;  
+    margin-top: 1rem;  
     border: 2px solid transparent; transition: all 0.3s ease; cursor: pointer; 
 }
 .video-container:hover { 
-    box-shadow: 0 0 25px rgba(229, 185, 26, 0.4); border-color: var(--accent); 
+    border-color: var(--accent); 
 }
 .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; } 
 
@@ -289,9 +287,9 @@ nav {
     width: 80px; height: 80px; background-color: var(--accent); 
     border-radius: 50%; display: flex; align-items: center; justify-content: center; 
     color: #111; font-size: 35px; padding-left: 8px;  
-    box-shadow: 0 0 20px rgba(229, 185, 26, 0.6); transition: 0.3s; z-index: 2; 
+    transition: 0.3s; z-index: 2; 
 }
-.video-container:hover .play-btn { transform: scale(1.1); } 
+.video-container:hover .play-btn { background-color: var(--accent); color: #111; } 
 
 /* Sections general */ 
 .section { padding: 4rem 15%; } 
@@ -320,7 +318,7 @@ nav {
     border: none;  
     display: block;  
     text-decoration: none;  
-    border-radius: 12px; 
+    border-radius: 3px; 
     overflow: hidden; 
     height: 400px;  
     transition: all 0.3s ease; 
@@ -328,8 +326,6 @@ nav {
 
 .project-card.large { grid-column: 1 / -1; height: 560px; } 
 .project-card:hover {  
-    box-shadow: 0 0 25px rgba(229, 185, 26, 0.5);  
-    transform: translateY(-5px);  
 }
 
 .project-img { 
@@ -360,10 +356,10 @@ nav {
 .role-tag { 
     font-size: 0.75rem;  
     background: rgba(17, 17, 17, 0.85);  
-    color: var(--accent);  
+    color: var(--accent-text);  
     border: 1px solid var(--accent);  
     padding: 0.5rem 1rem;  
-    border-radius: 8px;  
+    border-radius: 3px;  
     font-weight: bold;  
     text-transform: uppercase; 
     backdrop-filter: blur(4px);  
@@ -372,16 +368,16 @@ nav {
 .detail-page-tag { 
     font-size: 0.85rem !important; 
     padding: 0.6rem 1.2rem !important; 
-    border-radius: 8px !important; 
+    border-radius: 3px !important; 
 }
 
 /* Contacto */ 
 .contact-container { 
     display: flex; gap: 4rem; align-items: center; background-color: var(--card-bg); 
-    padding: 2.5rem 3.5rem; border-radius: 20px; border: 1px solid var(--card-border); 
+    padding: 2.5rem 3.5rem; border-radius: 3px; border: 1px solid var(--card-border); 
 }
 .contact-img .img-placeholder { 
-    width: 260px; height: 260px; background: #e0e0e0; border-radius: 12px; 
+    width: 260px; height: 260px; background: #e0e0e0; border-radius: 3px; 
     display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-weight: bold; overflow: hidden; 
 }
 
@@ -397,11 +393,10 @@ nav {
 
 .btn-primary { 
     display: inline-block; background-color: var(--accent); color: #111; text-decoration: none; 
-    padding: 0.8rem 1.8rem; border-radius: 25px; font-weight: bold; margin: 0.8rem 0 1.2rem 0; transition: all 0.3s ease; 
+    padding: 0.8rem 1.8rem; border-radius: 3px; font-weight: bold; margin: 0.8rem 0 1.2rem 0; transition: all 0.3s ease; 
 }
 .btn-primary:hover {  
     background-color: var(--accent-hover); 
-    box-shadow: 0 0 20px rgba(229, 185, 26, 0.6); 
 }
 
 .social-links { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; } 
@@ -413,7 +408,7 @@ nav {
     color: var(--text-main);  
     text-decoration: none;  
     padding: 0.55rem 1.2rem; 
-    border-radius: 20px;  
+    border-radius: 3px;  
     font-size: 0.85rem;  
     font-weight: bold;  
     transition: all 0.3s ease; 
@@ -427,10 +422,8 @@ nav {
 .mail-expand-wrapper:hover, 
 .phone-expand-wrapper:hover {  
     background-color: var(--card-bg);  
-    color: var(--accent);  
+    color: var(--accent-text);  
     border-color: var(--accent); 
-    box-shadow: 0 0 18px rgba(229, 185, 26, 0.6); 
-    transform: translateY(-2px); 
 }
 
 .glow-highlight { 
@@ -438,24 +431,8 @@ nav {
 }
 
 @keyframes flashYellowGlow { 
-    0% { 
-        border-color: var(--accent); 
-        box-shadow: 0 0 25px rgba(229, 185, 26, 0.9); 
-        color: var(--accent); 
-        transform: scale(1.05); 
-    } 
-    50% { 
-        border-color: var(--accent); 
-        box-shadow: 0 0 35px rgba(229, 185, 26, 1); 
-        color: var(--accent); 
-        transform: scale(1.05); 
-    } 
-    100% { 
-        border-color: var(--card-border); 
-        box-shadow: none; 
-        color: var(--text-main); 
-        transform: scale(1); 
-    } 
+    0%, 60% { background: var(--accent); border-color: var(--accent); color: #111; } 
+    100% { background: transparent; border-color: var(--card-border); color: var(--text-main); } 
 }
 
 .mail-expand-wrapper, .phone-expand-wrapper { 
@@ -478,12 +455,11 @@ nav {
 .mail-expand-wrapper.expanded, 
 .phone-expand-wrapper.expanded { 
     border-color: var(--accent); 
-    color: var(--accent); 
-    box-shadow: 0 0 15px rgba(229, 185, 26, 0.4); 
+    color: var(--accent-text); 
 }
 
 .related-section-title { 
-    color: var(--accent); 
+    color: var(--accent-text); 
     font-size: 1.5rem !important;  
     letter-spacing: 2px; 
     margin: 3rem 0 1.2rem 0; 
@@ -508,7 +484,7 @@ nav {
     width: 320px; 
     flex-shrink: 0; 
     aspect-ratio: 16 / 9; 
-    border-radius: 12px; 
+    border-radius: 3px; 
     overflow: hidden; 
     position: relative; 
     background-color: var(--card-bg); 
@@ -520,8 +496,6 @@ nav {
 
 .other-project-thumb:hover { 
     border-color: var(--accent); 
-    box-shadow: 0 0 20px rgba(229, 185, 26, 0.4); 
-    transform: translateY(-3px); 
 }
 
 .other-project-thumb img { 
@@ -551,7 +525,7 @@ nav {
 }
 
 .other-project-title-link:hover h3 { 
-    color: var(--accent); 
+    color: var(--accent-text); 
 }
 
 .other-project-roles { 
@@ -595,7 +569,7 @@ nav {
     display: flex; align-items: center; gap: 1rem; 
 }
 .footer-center a { color: var(--text-muted); text-decoration: none; transition: color 0.3s; } 
-.footer-center a:hover { color: var(--accent); } 
+.footer-center a:hover { color: var(--accent-text); } 
 .footer-right .copyright { font-size: 0.65rem; font-weight: normal; } 
 .separator { margin: 0 0.5rem; opacity: 0.5; } 
 
@@ -605,7 +579,7 @@ nav {
     background: rgba(0,0,0,0.9); z-index: 1000; align-items: center; justify-content: center; 
     cursor: zoom-out; 
 }
-#lightbox img { max-width: 90%; max-height: 90%; border-radius: 12px; box-shadow: 0 0 30px rgba(0,0,0,0.8); } 
+#lightbox img { max-width: 90%; max-height: 90%; border-radius: 3px; box-shadow: 0 0 30px rgba(0,0,0,0.8); } 
 
 /* Tooltip Copiado */ 
 #copy-tooltip { 
@@ -614,17 +588,28 @@ nav {
     transition: opacity 0.2s; z-index: 9999; font-size: 0.8rem; 
 }
 
-/* ANIMACIONES DE SCROLL */ 
-.reveal { 
-    opacity: 0; 
-    transform: translateY(30px); 
-    transition: opacity 0.7s ease-out, transform 0.7s ease-out; 
-    will-change: opacity, transform; 
-}
-.reveal.active { 
-    opacity: 1; 
-    transform: translateY(0); 
-}
+/* JERARQUÍA Y ALINEACIÓN */
+h2.accent, .contact-title { color: var(--text-main); font-size: 2.25rem; letter-spacing: -0.01em; }
+.hero { justify-content: flex-start; padding: 9rem 15% 4rem; }
+.hero, .hero-content, .titles, .titles h1 { text-align: left; }
+.hero h1 { color: var(--text-main); font-size: clamp(2.2rem, 5.2vw, 4.75rem); letter-spacing: -0.02em; line-height: 1.02; }
+.divider { display: none; }
+.showreel-bio { max-width: 68ch; }
+.play-btn { width: 68px; height: 68px; font-size: 26px; background: rgba(0,0,0,0.65); color: #fff; }
+.featured-grid .project-card::after { content: ""; position: absolute; inset: 45% 0 0; z-index: 2; background: linear-gradient(transparent, rgba(0,0,0,0.85)); }
+.project-card:hover img, .other-project-thumb:hover img { filter: brightness(1.12); }
+.project-card:focus-visible, .other-project-thumb:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* Roles como línea de créditos, sin píldoras */
+.project-roles, .other-project-roles, #project-tags { row-gap: 0; column-gap: 0; }
+.role-tag, .detail-page-tag { background: none; border: 0; padding: 0 !important; backdrop-filter: none; text-transform: none; font-weight: 400; font-size: 0.85rem !important; color: var(--text-muted); }
+.project-info .role-tag { color: #d8d8de; }
+.role-tag:not(:last-child)::after { content: "/"; margin: 0 0.6em; opacity: 0.5; }
+/* Contacto sin tarjeta */
+.contact-container { background: none; border: 0; padding: 0; }
+.social-links a, .mail-expand-wrapper, .phone-expand-wrapper { background: transparent; }
+.footer { text-transform: none; font-weight: 400; }
+.separator { display: none; }
+.footer-center span { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; }
 
 /* ========================================================= 
    ADAPTACIÓN COMPLETA EXCLUSIVA PARA MÓVIL Y PORTRAIT 
@@ -730,7 +715,7 @@ nav {
     /* CATEGORÍAS/ROLES DENTRO DE LA PÁGINA DE DETALLE DE PROYECTOS */ 
     .role-tag, .detail-page-tag { 
         font-size: 0.65rem !important; 
-        padding: 0.3rem 0.6rem !important; 
+        
         border-radius: 5px !important; 
     } 
     /* Margen entre las categorías dentro del proyecto y la línea separadora */ 
@@ -787,4 +772,6 @@ nav {
     .desktop-footer-text-only { 
         display: none !important; 
     } 
+    .hero { padding: 7.5rem 5% 1.5rem !important; }
+    .contact-title { font-size: 1.8rem; }
 }

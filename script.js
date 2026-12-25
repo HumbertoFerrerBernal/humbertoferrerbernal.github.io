@@ -278,11 +278,11 @@ function renderFooter() {
         <div class="footer-center"> 
             <!-- Escritorio --> 
             <span class="desktop-footer-text-only"> 
-                <a href="#" onclick="copyEmail(event, 'humberto.ferrer.bernal@gmail.com')">HUMBERTO.FERRER.BERNAL@GMAIL.COM</a> 
+                <a href="#" onclick="copyEmail(event, 'humberto.ferrer.bernal@gmail.com')">humberto.ferrer.bernal@gmail.com</a> 
                 <span class="separator">·</span> 
-                <a href="https://www.linkedin.com/in/humberto-ferrer-bernal/" target="_blank">LINKEDIN - HUMBERTO FERRER</a> 
+                <a href="https://www.linkedin.com/in/humberto-ferrer-bernal/" target="_blank">LinkedIn</a> 
                 <span class="separator">·</span> 
-                <a href="http://artstation.com/humbfbx" target="_blank">ARTSTATION - HUMBERTO FERRER BERNAL</a> 
+                <a href="http://artstation.com/humbfbx" target="_blank">ArtStation</a> 
             </span> 
 
             <!-- Móvil EXCLUSIVO --> 
