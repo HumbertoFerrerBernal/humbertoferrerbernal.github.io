@@ -100,6 +100,8 @@ figure{--w:min(100vw - 2 * var(--m) - 292px,70vh * var(--r,1.78));grid-template-
 
 .home .hero{--h:max(300px,calc(82svh - 91px))}
 #work.gap{margin-top:48px}
+#work .cards{grid-template-columns:1fr;gap:72px}#work .card img{aspect-ratio:auto;height:min(66vh,56vw)}#work .card img[alt*="SENDOKAI"]{object-position:50% 20%}
+@media (max-width:768px){#work .cards{gap:40px}#work .card img{height:auto;aspect-ratio:16/10}}
 .hero .btn{width:210px;height:54px;padding:0;display:flex;align-items:center;justify-content:center}#work h2{margin-bottom:12px}#work h2{font-size:clamp(28px,3.4vw,44px)}
 #stills h2{font-size:clamp(28px,3.4vw,44px)}
 #work .card b{font-size:clamp(28px,3.4vw,44px);line-height:1.1}
