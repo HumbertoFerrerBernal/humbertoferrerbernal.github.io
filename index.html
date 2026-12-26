@@ -38,8 +38,8 @@ section.gap{margin-top:clamp(96px,14vh,180px)}
 .info{display:flex;flex-wrap:wrap;gap:32px 80px;padding-top:36px}.info>div{flex:1 1 240px}.info>p{flex:2 1 380px;max-width:68ch;font-size:19px;line-height:1.7;color:#d4d4d4}
 .info h1{font-size:clamp(34px,4.5vw,64px);line-height:1;margin-bottom:20px}.info li{list-style:none;padding:8px 0;border-bottom:1px solid #333}
 .next{border-top:2px solid var(--y);padding-top:40px}.next .card{display:block;max-width:560px}
-.contact{display:flex;flex-wrap:wrap;gap:48px 96px;align-items:flex-start;padding-top:72px}
-.contact>div{flex:1 1 420px;min-width:0}.contact>img{width:170px;height:170px;border-radius:50%;object-fit:cover;margin-left:auto}
+.contact{padding-top:72px}
+
 .contact h1{color:var(--y);font-size:clamp(44px,6vw,88px);line-height:.95;margin-bottom:24px}
 .line{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:16px 0;border-top:1px solid #333}.line span:first-child{color:#a3a3a3}
 .copy{overflow-wrap:anywhere;cursor:copy}
@@ -57,11 +57,23 @@ figure h3{grid-column:1/-1;font-size:28px}figure img{width:100%;max-height:74vh;
 nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:flex-start;gap:0;padding:8px var(--m) 16px;background:#000;border-bottom:2px solid var(--y)}
 header.open nav{display:flex}.menu{position:static;display:block;border:0;background:none;padding:0 0 0 16px}
 .home .row{flex-direction:column}.home .row button{flex:none;width:100%}
-.hero{height:78svh}#reel{width:100%;aspect-ratio:2.39}#glow{width:220%}
+#reel{width:100%;aspect-ratio:2.39}#glow{width:220%}
 .cover{height:auto;aspect-ratio:16/10}
-.contact{flex-direction:column-reverse;padding-top:40px}.contact>div{flex:none;width:100%}.contact>img{margin-left:auto;width:120px;height:120px}
+
 figure{grid-template-columns:1fr}
 }
+
+.home .hero{--h:max(440px,calc(86svh - 67px))}
+.cards .card img{aspect-ratio:4/3}
+.cover{cursor:default}
+.hero.sk{--h:max(300px,min(58vh,56vw))}
+.sk #reel{width:min(100%,calc((var(--h) - 90px) * 1.78));aspect-ratio:16/9;top:calc(50% - 32px)}
+.sk .player .btn,.sk .bar{bottom:12px}.sk .bar{justify-content:flex-end}
+.thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:start}.thumbs button{padding:0}.thumbs img,.shots img{width:100%;display:block}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 32px;align-items:start}
+.contact .rows{grid-column:1/-1}.contact>img{width:170px;height:170px;border-radius:50%;object-fit:cover}
+@media (max-width:768px){.home .hero{--h:70svh;height:70svh}.thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}.shots{grid-template-columns:1fr}.contact>img{width:96px;height:96px;grid-row:1;grid-column:2}.contact .intro{grid-column:1/-1;grid-row:2}}
 </style>
 </head>
 <body>
@@ -97,23 +109,25 @@ function home(){return `<div class="home">
 <section class="wrap gap" id="work"><h2 class="fx">Selected work</h2><div class="cards fx">${projects().map(card).join('')}</div></section>
 <section class="wrap gap" id="stills"><h2 class="fx">Stills</h2>${rows(data.gallery,[2,1])}</section></div>`;}
 function project(p){const list=projects(), next=list[(list.indexOf(p)+1)%list.length];
-let top=`<img class="cover" data-i="${stills.push({title:name(p),image:p.image})-1}" src="${p.image}" alt="${name(p)}" onerror="this.onerror=null;this.src=this.src.replace('.png','.jpg')">`, extra='';
-if(isSk(p)){top=`<iframe title="Sendokai" src="https://www.youtube.com/embed/fwHFyvh3dgo" allowfullscreen style="display:block;width:100%;height:min(58vh,56vw);border:0"></iframe>`;
-extra=`<section class="wrap gap">${rows([1,2,3,4].map(i=>({title:'Sendokai '+i,image:`PIC_Sendokai_0${i}.png`})),[2])}</section>`;}
+let top=img(p.image,name(p),'cover'), extra='';
+if(isSk(p)){top=`<div class="hero sk" id="hero" data-video="https://www.youtube.com/embed/fwHFyvh3dgo?autoplay=1">
+<div class="layer photo">${img(p.image,name(p))}<div class="bar"><button class="btn" data-play>Play showreel</button></div></div>
+<div class="layer player"><iframe id="reel" title="Sendokai" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe><button class="btn" data-stop>Return</button></div></div>`;
+extra=`<section class="wrap gap"><div class="shots">${[1,2,3,4].map(i=>img(`PIC_Sendokai_0${i}.png`,'Sendokai '+i)).join('')}</div></section>`;}
 return `${top}<div class="wrap"><div class="info"><div><h1>${name(p)}</h1><ul>${(p.roles||[]).map(r=>`<li>${r}</li>`).join('')}</ul></div><p>${bio(p)}</p></div></div>${extra}
 ${next!==p?`<section class="wrap gap"><div class="next"><h2>Watch next work</h2>${card(next)}</div></section>`:''}
-<section class="wrap gap"><h2>Stills</h2>${rows(data.gallery,[2,1])}</section>`;}
+<section class="wrap gap"><h2>Stills</h2><div class="thumbs">${data.gallery.map(still).join('')}</div></section>`;}
 const line=(a,b)=>`<div class="line"><span>${a}</span>${b}</div>`;
-function contact(){return `<section class="wrap contact"><div><h1>Let’s work<br>together</h1><p style="max-width:52ch;margin-bottom:32px;font-size:19px">Lighting and Compositing Artist focused on mood, visual storytelling, and cinematic impact. Looking for a junior position.</p>
+function contact(){return `<section class="wrap contact"><div class="intro"><h1>Let’s work<br>together</h1><p style="max-width:52ch;margin-bottom:32px;font-size:19px">Lighting and Compositing Artist focused on mood, visual storytelling, and cinematic impact. Looking for a junior position.</p></div>${img('PIC_Contact_Portrait.png','Humberto Ferrer')}<div class="rows">
 ${line('Email',`<span class="copy" data-copy="mail" role="button" tabindex="0">${MAIL}</span>`)}${line('Phone',`<span class="copy" data-copy="tel" role="button" tabindex="0">${TEL}</span>`)}${line('LinkedIn','<a href="https://www.linkedin.com/in/humberto-ferrer-bernal/" target="_blank">humberto-ferrer-bernal</a>')}${line('ArtStation','<a href="http://artstation.com/humbfbx" target="_blank">humbfbx</a>')}${line('Tools','<span>Maya, Nuke, Arnold</span>')}
-<a class="btn" style="margin-top:24px" href="CV_Humberto_Ferrer.pdf" target="_blank">Open my CV</a></div>${img('PIC_Contact_Portrait.png','Humberto Ferrer')}</section>`;}
+<a class="btn" style="margin-top:24px" href="CV_Humberto_Ferrer.pdf" target="_blank">Open my CV</a></div></section>`;}
 function lock(on){document.documentElement.style.overflow=on?'hidden':'';}
 function shut(){$('#view').classList.remove('on');lock(false);}
 function open(i){const s=stills[i];$('#vt').textContent=s.title;const im=$('#vi');im.onerror=()=>{im.onerror=null;im.src=s.image.replace('.png','.jpg')};im.src=s.image;im.alt=s.title;
 $('#vs').textContent=s.software||'[Programas utilizados]';$('#vd').textContent=s.info||'[Información sobre el plano]';$('#view').classList.add('on');lock(true);}
 let timer;
 function play(on){const h=$('#hero');if(!h)return;clearTimeout(timer);h.classList.toggle('playing',on);
-const set=()=>{$('#reel').src=on?VIMEO:'about:blank';$('#glow').src=on?VIMEO+'&background=1&muted=1':'about:blank';};
+const set=()=>{$('#reel').src=on?(h.dataset.video||VIMEO):'about:blank';const g=$('#glow');if(g)g.src=on?VIMEO+'&background=1&muted=1':'about:blank';};
 if(on)set();else timer=setTimeout(set,900);}
 function copy(kind,e){const t=kind==='mail'?MAIL:TEL;navigator.clipboard.writeText(t).then(()=>{const tip=$('#tip'),r=e.target.getBoundingClientRect();tip.textContent=kind==='mail'?'Email copiado':'Teléfono copiado';tip.style.left=r.left+'px';tip.style.top=(r.top-32)+'px';tip.style.opacity=1;setTimeout(()=>tip.style.opacity=0,1500);});}
 function render(){if(!data)return;const h=location.hash.slice(1);shut();stills=[];
