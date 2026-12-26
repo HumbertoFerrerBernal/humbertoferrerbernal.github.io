@@ -7,130 +7,137 @@
 <link rel="icon" type="image/png" href="PIC_Logo.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
 <style>
-body{margin:0;background:#000}a{color:#fff}a:hover,button:hover{color:#E5B91A}@keyframes fxin{from{opacity:0;translate:0 56px;filter:blur(8px)}to{opacity:1;translate:0 0;filter:blur(0)}}@keyframes fxout{to{opacity:.25}}@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.fx{animation:fxin linear both,fxout linear forwards;animation-timeline:view(),view();animation-range:entry 0% entry 55%,exit 40% exit 100%}}}
-[data-if]{display:contents}[data-if][hidden]{display:none}
-#work,#stills{scroll-margin-top:70px}
+:root{--y:#E5B91A;--m:clamp(20px,7vw,140px);--h:max(480px,calc(100svh - 67px))}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#fff;font-family:Archivo,sans-serif;line-height:1.5}
+a{color:#fff;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+nav a:hover,nav button:hover,.links a:hover{color:var(--y)}
+h2{color:var(--y);font-size:24px;margin-bottom:24px}
+.wrap{max-width:1600px;margin:0 auto;padding:0 var(--m)}
+header{position:sticky;top:0;z-index:10;background:#000;border-bottom:2px solid var(--y);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px var(--m);min-height:67px}
+.logo{color:var(--y);font-weight:800;font-size:clamp(18px,5vw,24px)}
+nav{display:flex;gap:28px;align-items:center;font-weight:600;font-size:15px}nav a,nav button{padding:12px 0}
+.drop{position:relative}.menu{display:none;position:absolute;top:100%;left:0;min-width:230px;background:#111;border:1px solid var(--y);padding:4px 16px}.menu a{display:block}.drop.open .menu{display:block}
+#burger{display:none;font-size:28px;line-height:1;padding:8px}
+.hero{position:relative;height:var(--h);overflow:hidden}
+.layer{position:absolute;inset:0;transition:opacity .9s,visibility .9s}
+.photo>img{width:100%;height:100%;object-fit:cover}
+.bar{position:absolute;left:var(--m);right:var(--m);bottom:24px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+h1.big{font-size:clamp(36px,6vw,84px);line-height:.95;letter-spacing:-.04em;text-shadow:0 2px 12px #000}
+.btn{background:var(--y);color:#000;font-weight:800;padding:14px 28px;display:inline-block}
+.player{opacity:0;visibility:hidden}.playing .player{opacity:1;visibility:visible}.playing .photo{opacity:0;visibility:hidden}
+.player iframe{position:absolute;left:50%;top:50%;border:0;translate:-50% -50%}
+#glow{width:max(130%,calc(var(--h) * 2.8));aspect-ratio:2.39;filter:blur(48px) brightness(.55);pointer-events:none}
+#reel{width:min(82%,calc((var(--h) - 160px) * 2.39));aspect-ratio:2.39}
+.player .btn{position:absolute;right:var(--m);bottom:24px}
+section.gap{margin-top:clamp(96px,14vh,180px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px 16px}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.card b{display:block;font-size:clamp(22px,3vw,30px);margin-top:14px}.card span{color:#a3a3a3;font-size:15px}
+.row{display:flex;gap:8px;margin-bottom:8px;align-items:flex-start}.row button{flex:1.78 1 0;min-width:0;padding:0}.row img{width:100%;display:block}
+.cover{display:block;width:100%;height:min(58vh,56vw);object-fit:cover;cursor:zoom-in}
+.info{display:flex;flex-wrap:wrap;gap:32px 80px;padding-top:36px}.info>div{flex:1 1 240px}.info>p{flex:2 1 380px;max-width:68ch;font-size:19px;line-height:1.7;color:#d4d4d4}
+.info h1{font-size:clamp(34px,4.5vw,64px);line-height:1;margin-bottom:20px}.info li{list-style:none;padding:8px 0;border-bottom:1px solid #333}
+.next{border-top:2px solid var(--y);padding-top:40px}.next .card{display:block;max-width:560px}
+.contact{display:flex;flex-wrap:wrap;gap:48px 96px;align-items:flex-start;padding-top:72px}
+.contact>div{flex:1 1 420px;min-width:0}.contact>img{width:170px;height:170px;border-radius:50%;object-fit:cover;margin-left:auto}
+.contact h1{color:var(--y);font-size:clamp(44px,6vw,88px);line-height:.95;margin-bottom:24px}
+.line{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:16px 0;border-top:1px solid #333}.line span:first-child{color:#a3a3a3}
+.copy{overflow-wrap:anywhere;cursor:copy}
+footer{padding-top:32px;padding-bottom:32px}.mail{display:block;font-size:clamp(19px,3.8vw,52px);font-weight:800}.tel{display:block;color:var(--y);font-weight:800;font-size:clamp(20px,2.6vw,34px)}
+.links{display:flex;gap:32px;margin-top:24px;font-weight:600}
+.legal{margin-top:64px;padding-top:24px;border-top:1px solid #333;text-align:center;font-size:13px;color:#a3a3a3}
+#view{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:24px var(--m);overflow:auto;background:rgba(0,0,0,.3);backdrop-filter:blur(28px) saturate(1.5) brightness(.75);-webkit-backdrop-filter:blur(28px) saturate(1.5) brightness(.75);opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s;cursor:zoom-out}
+#view.on{opacity:1;visibility:visible}
+figure{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px 32px;width:100%;margin:auto;cursor:default}
+figure h3{grid-column:1/-1;font-size:28px}figure img{width:100%;max-height:74vh;object-fit:contain;object-position:left top}figure h4{color:var(--y);margin-bottom:6px}figure aside p{margin-bottom:24px}
+#tip{position:fixed;z-index:30;background:var(--y);color:#000;font-weight:800;font-size:13px;padding:6px 12px;pointer-events:none;opacity:0;transition:opacity .2s}
+@keyframes in{from{opacity:0;translate:0 48px}}@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.fx{animation:in linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}}
+@media (max-width:768px){
+#burger{display:block}
+nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:flex-start;gap:0;padding:8px var(--m) 16px;background:#000;border-bottom:2px solid var(--y)}
+header.open nav{display:flex}.menu{position:static;display:block;border:0;background:none;padding:0 0 0 16px}
+.home .row{flex-direction:column}.home .row button{flex:none;width:100%}
+.hero{height:78svh}#reel{width:100%;aspect-ratio:2.39}#glow{width:220%}
+.cover{height:auto;aspect-ratio:16/10}
+.contact{flex-direction:column-reverse;padding-top:40px}.contact>div{flex:none;width:100%}.contact>img{margin-left:auto;width:120px;height:120px}
+figure{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
-
-<div style="background: #000; color: #fff; font-family: Archivo, sans-serif">
-<header style="position: sticky; top: 0; z-index: 10; background: #000; border-bottom: 2px solid #E5B91A; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; padding: 10px 32px">
-<button data-act="goTop" style="border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; font-size: 24px; font-weight: 800; color: #E5B91A">HUMBERTO FERRER</button>
-<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px; font-weight: 600">
-<div style="position: relative"><button data-act="toggle" aria-expanded="false" id="works" style="border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; padding: 12px 0">Works ▾</button>
-<div data-if="menu" hidden><div style="position: absolute; top: 100%; left: 0; min-width: 220px; display: flex; flex-direction: column; align-items: flex-start; padding: 4px 16px; background: #111; border: 1px solid #E5B91A"><button data-act="goNl" style="border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; padding: 12px 0">No Life</button><button data-act="goSk" style="border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; padding: 12px 0">Desafío Champions Sendokai</button></div></div></div>
-<button data-act="goReel" style="border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; padding: 12px 0">Showreel</button>
-<button data-act="goStills" style="border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; padding: 12px 0">Stills</button><button data-act="goAbout" style="border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; padding: 12px 0">Contact</button>
-</nav>
-</header>
-<div data-if="home" hidden>
-<section style="position: relative">
-<div data-if="still" hidden>
-<img src="PIC_Showreel_Miniatura.png" onerror="this.onerror=null;this.src='PIC_Showreel_Miniatura.jpg'" alt="Showreel frame" style="display: block; width: 100%; object-fit: cover; height: clamp(520px, calc(100vh - 67px), 1000px)">
-<div style="position: absolute; left: 32px; right: 32px; bottom: 28px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
-<h1 style="margin: 0; font-size: clamp(36px, 6vw, 84px); line-height: 0.95; font-weight: 800; letter-spacing: -0.04em; text-shadow: 0 2px 12px #000">Lighting &amp;<br>Compositing</h1>
-<button data-act="goReel" style="border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; background: #E5B91A; color: #000; padding: 16px 28px; font-weight: 800">Play showreel</button>
-</div>
-</div>
-<div data-if="reel" hidden>
-<iframe id="reel" title="Showreel" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="display: block; width: 100%; height: clamp(520px, calc(100vh - 67px), 1000px); border: 0; background: #000"></iframe>
-</div>
-</section>
-<section id="work" style="padding: 72px 32px 0; scroll-margin-top: 70px">
-<h2 class="fx" style="margin: 0 0 24px; font-size: 24px; font-weight: 800; color: #E5B91A">Selected work</h2>
-<div class="fx" style="display: flex; flex-wrap: wrap; gap: 40px 16px"><button data-act="goNl" style="border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; flex: 1 1 420px; text-align: left"><img src="PIC_No_Life_Miniatura.png" onerror="this.onerror=null;this.src='PIC_No_Life_Miniatura.jpg'" alt="No Life" style="display: block; width: 100%; object-fit: cover; aspect-ratio: 16 / 9"><span style="display: block; margin-top: 16px; font-size: 30px; font-weight: 800">No Life</span><span style="display: block; color: #a3a3a3; font-size: 15px">Lighting lead, compositing lead, layout lead, character FX</span></button><button data-act="goSk" style="border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; flex: 1 1 420px; text-align: left"><img src="PIC_Sendokai_Miniatura.png" onerror="this.onerror=null;this.src='PIC_Sendokai_Miniatura.jpg'" alt="Desafío Champions Sendokai" style="display: block; width: 100%; object-fit: cover; aspect-ratio: 16 / 9"><span style="display: block; margin-top: 16px; font-size: 30px; font-weight: 800">Desafío Champions Sendokai</span><span style="display: block; color: #a3a3a3; font-size: 15px">Lighting, compositing</span></button></div>
-</section>
-<section id="stills" style="padding: 88px 32px 0; scroll-margin-top: 70px">
-<h2 class="fx" style="margin: 0 0 24px; font-size: 24px; font-weight: 800; color: #E5B91A">Stills</h2>
-<div class="fx" style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px"><button data-act="open_l1" aria-label="Enlarge: Lighting 1" style="border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; flex: 1.778 1 0; min-width: 0"><img src="PIC_Lighting_01.png" onerror="this.onerror=null;this.src='PIC_Lighting_01.jpg'" alt="Lighting 1" style="display: block; width: 100%; object-fit: cover; height: auto; aspect-ratio: 1600 / 900"></button><button data-act="open_l2" aria-label="Enlarge: Lighting 2" style="border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; flex: 2.363 1 0; min-width: 0"><img src="PIC_Lighting_02.png" onerror="this.onerror=null;this.src='PIC_Lighting_02.jpg'" alt="Lighting 2" style="display: block; width: 100%; object-fit: cover; height: auto; aspect-ratio: 1600 / 677"></button></div><div class="fx" style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px"><button data-act="open_l3" aria-label="Enlarge: Lighting 3" style="border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; flex: 2.349 1 0; min-width: 0"><img src="PIC_Lighting_03.png" onerror="this.onerror=null;this.src='PIC_Lighting_03.jpg'" alt="Lighting 3" style="display: block; width: 100%; object-fit: cover; height: auto; aspect-ratio: 1600 / 681"></button></div><div class="fx" style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px"><button data-act="open_l4" aria-label="Enlarge: Lighting 4" style="border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; flex: 2.349 1 0; min-width: 0"><img src="PIC_Lighting_04.png" onerror="this.onerror=null;this.src='PIC_Lighting_04.jpg'" alt="Lighting 4" style="display: block; width: 100%; object-fit: cover; height: auto; aspect-ratio: 1600 / 681"></button><button data-act="open_l5" aria-label="Enlarge: Lighting 5" style="border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; flex: 1.778 1 0; min-width: 0"><img src="PIC_Lighting_05.png" onerror="this.onerror=null;this.src='PIC_Lighting_05.jpg'" alt="Lighting 5" style="display: block; width: 100%; object-fit: cover; height: auto; aspect-ratio: 1600 / 900"></button></div><div class="fx" style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px"><button data-act="open_l6" aria-label="Enlarge: Lighting 6" style="border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; flex: 2.228 1 0; min-width: 0"><img src="PIC_Lighting_06.png" onerror="this.onerror=null;this.src='PIC_Lighting_06.jpg'" alt="Lighting 6" style="display: block; width: 100%; object-fit: cover; height: auto; aspect-ratio: 1600 / 718"></button></div>
-</section>
-</div>
-<div data-if="isNl" hidden>
-<button data-act="open_nl" aria-label="Enlarge No Life" style="border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; display: block; width: 100%"><img src="PIC_No_Life_Miniatura.png" onerror="this.onerror=null;this.src='PIC_No_Life_Miniatura.jpg'" alt="No Life" style="display: block; width: 100%; object-fit: cover; height: auto; aspect-ratio: 2048 / 1107"></button>
-<section class="fx" style="padding: 48px 32px; display: flex; flex-wrap: wrap; gap: 32px 80px">
-<div style="flex: 1 1 260px"><h1 style="margin: 0 0 24px; font-size: clamp(40px, 5vw, 72px); line-height: 1; font-weight: 800; letter-spacing: -0.03em">No Life</h1>
-<h2 style="margin: 0; font-size: 15px; color: #E5B91A">My role</h2><ul style="list-style: none; margin: 0; padding: 0"><li style="padding: 10px 0; border-bottom: 1px solid #333">Lighting lead</li><li style="padding: 10px 0; border-bottom: 1px solid #333">Compositing lead</li><li style="padding: 10px 0; border-bottom: 1px solid #333">Layout lead</li><li style="padding: 10px 0; border-bottom: 1px solid #333">Character FX</li></ul></div>
-<p style="flex: 2 1 420px; max-width: 68ch; margin: 0; font-size: 20px; line-height: 1.7; color: #d4d4d4">Lighting Lead responsible of final look and workflow optimization throughout the project. Developed master lighting setups for interior, exterior, and underwater sequences, creating an efficient pipeline for teamwide collaboration. Built custom tools for underwater lighting simulation and scene setup automation, reducing iteration times. Enhanced final compositions through volumetric effects and color grading, helping define the project's visual style and atmosphere.</p>
-</section>
-
-<section class="fx" style="margin-top: 72px; border-top: 2px solid #E5B91A; padding: 40px 32px 0; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
-<button data-act="goSk" style="border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; flex: 0 1 620px; text-align: left"><span style="display: block; margin-bottom: 12px; color: #E5B91A; font-weight: 600">Watch next work</span><img src="PIC_Sendokai_Miniatura.png" onerror="this.onerror=null;this.src='PIC_Sendokai_Miniatura.jpg'" alt="Desafío Champions Sendokai" style="display: block; width: 100%; object-fit: cover; aspect-ratio: 16 / 9"><span style="display: block; margin-top: 12px; font-size: 32px; font-weight: 800">Desafío Champions Sendokai</span></button>
-<div style="flex: 1 1 380px; max-width: 620px"><span style="display: block; margin-bottom: 12px; color: #E5B91A; font-weight: 600">Stills</span><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><button data-act="open_l1" aria-label="Enlarge still 1" style="border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer"><img src="PIC_Lighting_01.png" onerror="this.onerror=null;this.src='PIC_Lighting_01.jpg'" alt="Still 1" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain"></button><button data-act="open_l2" aria-label="Enlarge still 2" style="border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer"><img src="PIC_Lighting_02.png" onerror="this.onerror=null;this.src='PIC_Lighting_02.jpg'" alt="Still 2" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain"></button><button data-act="open_l3" aria-label="Enlarge still 3" style="border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer"><img src="PIC_Lighting_03.png" onerror="this.onerror=null;this.src='PIC_Lighting_03.jpg'" alt="Still 3" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain"></button><button data-act="open_l4" aria-label="Enlarge still 4" style="border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer"><img src="PIC_Lighting_04.png" onerror="this.onerror=null;this.src='PIC_Lighting_04.jpg'" alt="Still 4" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain"></button><button data-act="open_l5" aria-label="Enlarge still 5" style="border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer"><img src="PIC_Lighting_05.png" onerror="this.onerror=null;this.src='PIC_Lighting_05.jpg'" alt="Still 5" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain"></button><button data-act="open_l6" aria-label="Enlarge still 6" style="border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer"><img src="PIC_Lighting_06.png" onerror="this.onerror=null;this.src='PIC_Lighting_06.jpg'" alt="Still 6" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain"></button></div></div>
-</section></div>
-<div data-if="isSk" hidden>
-<a href="https://www.youtube.com/watch?v=fwHFyvh3dgo" target="_blank" style="display: block; position: relative"><img src="PIC_Sendokai_Miniatura.png" onerror="this.onerror=null;this.src='PIC_Sendokai_Miniatura.jpg'" alt="Sendokai" style="display: block; width: 100%; object-fit: cover; height: auto; aspect-ratio: 16 / 9"><span style="position: absolute; right: 32px; bottom: 32px; background: #E5B91A; color: #000; padding: 16px 28px; font-weight: 800">Watch video</span></a>
-<section class="fx" style="padding: 48px 32px; display: flex; flex-wrap: wrap; gap: 32px 80px">
-<div style="flex: 1 1 260px"><h1 style="margin: 0 0 24px; font-size: clamp(40px, 5vw, 72px); line-height: 1; font-weight: 800; letter-spacing: -0.03em">Desafío Champions Sendokai</h1>
-<h2 style="margin: 0; font-size: 15px; color: #E5B91A">My role</h2><ul style="list-style: none; margin: 0; padding: 0"><li style="padding: 10px 0; border-bottom: 1px solid #333">Lighting</li><li style="padding: 10px 0; border-bottom: 1px solid #333">Compositing</li></ul></div>
-<p style="flex: 2 1 420px; max-width: 68ch; margin: 0; font-size: 20px; line-height: 1.7; color: #d4d4d4">Tasked with shaping the visual mood across several episodes, I developed master lighting setups that faithfully translated the directors' color keys into the 3D environment. A key focus was maintaining strict shot-to-shot consistency while preserving the show's signature friendly, cartoon aesthetic characterized by vibrant colors, rich atmospheres, and strong rim lights. A major part of the process also involved managing the in-house render farm, maximizing its capacity, and actively troubleshooting render errors as they arose to keep production moving smoothly.</p>
-</section>
-<section style="padding: 0 32px"><div class="fx" style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px"><button data-act="open_s1" aria-label="Enlarge: Sendokai frame 1" style="border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; flex: 1.778 1 0; min-width: 0"><img src="PIC_Sendokai_01.png" onerror="this.onerror=null;this.src='PIC_Sendokai_01.jpg'" alt="Sendokai frame 1" style="display: block; width: 100%; object-fit: cover; height: auto; aspect-ratio: 1600 / 900"></button><button data-act="open_s2" aria-label="Enlarge: Sendokai frame 2" style="border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; flex: 1.778 1 0; min-width: 0"><img src="PIC_Sendokai_02.png" onerror="this.onerror=null;this.src='PIC_Sendokai_02.jpg'" alt="Sendokai frame 2" style="display: block; width: 100%; object-fit: cover; height: auto; aspect-ratio: 1600 / 900"></button></div><div class="fx" style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px"><button data-act="open_s3" aria-label="Enlarge: Sendokai frame 3" style="border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; flex: 1.778 1 0; min-width: 0"><img src="PIC_Sendokai_03.png" onerror="this.onerror=null;this.src='PIC_Sendokai_03.jpg'" alt="Sendokai frame 3" style="display: block; width: 100%; object-fit: cover; height: auto; aspect-ratio: 1600 / 900"></button><button data-act="open_s4" aria-label="Enlarge: Sendokai frame 4" style="border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; flex: 1.778 1 0; min-width: 0"><img src="PIC_Sendokai_04.png" onerror="this.onerror=null;this.src='PIC_Sendokai_04.jpg'" alt="Sendokai frame 4" style="display: block; width: 100%; object-fit: cover; height: auto; aspect-ratio: 1600 / 900"></button></div></section>
-<section class="fx" style="margin-top: 72px; border-top: 2px solid #E5B91A; padding: 40px 32px 0; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
-<button data-act="goNl" style="border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; flex: 0 1 620px; text-align: left"><span style="display: block; margin-bottom: 12px; color: #E5B91A; font-weight: 600">Watch next work</span><img src="PIC_No_Life_Miniatura.png" onerror="this.onerror=null;this.src='PIC_No_Life_Miniatura.jpg'" alt="No Life" style="display: block; width: 100%; object-fit: cover; aspect-ratio: 16 / 9"><span style="display: block; margin-top: 12px; font-size: 32px; font-weight: 800">No Life</span></button>
-<div style="flex: 1 1 380px; max-width: 620px"><span style="display: block; margin-bottom: 12px; color: #E5B91A; font-weight: 600">Stills</span><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><button data-act="open_l1" aria-label="Enlarge still 1" style="border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer"><img src="PIC_Lighting_01.png" onerror="this.onerror=null;this.src='PIC_Lighting_01.jpg'" alt="Still 1" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain"></button><button data-act="open_l2" aria-label="Enlarge still 2" style="border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer"><img src="PIC_Lighting_02.png" onerror="this.onerror=null;this.src='PIC_Lighting_02.jpg'" alt="Still 2" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain"></button><button data-act="open_l3" aria-label="Enlarge still 3" style="border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer"><img src="PIC_Lighting_03.png" onerror="this.onerror=null;this.src='PIC_Lighting_03.jpg'" alt="Still 3" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain"></button><button data-act="open_l4" aria-label="Enlarge still 4" style="border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer"><img src="PIC_Lighting_04.png" onerror="this.onerror=null;this.src='PIC_Lighting_04.jpg'" alt="Still 4" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain"></button><button data-act="open_l5" aria-label="Enlarge still 5" style="border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer"><img src="PIC_Lighting_05.png" onerror="this.onerror=null;this.src='PIC_Lighting_05.jpg'" alt="Still 5" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain"></button><button data-act="open_l6" aria-label="Enlarge still 6" style="border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer"><img src="PIC_Lighting_06.png" onerror="this.onerror=null;this.src='PIC_Lighting_06.jpg'" alt="Still 6" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain"></button></div></div>
-</section></div>
-<div data-if="about" hidden>
-<section style="display: flex; flex-wrap: wrap">
-<img src="PIC_Contact_Portrait.png" onerror="this.onerror=null;this.src='PIC_Contact_Portrait.jpg'" alt="Portrait of Humberto Ferrer" style="width: 160px; height: 160px; border-radius: 50%; object-fit: cover; margin: 64px 0 0 48px">
-<div style="flex: 1.3 1 420px; min-width: 0; padding: 64px 48px">
-<h1 style="margin: 0 0 24px; font-size: clamp(44px, 6vw, 88px); line-height: 0.95; font-weight: 800; letter-spacing: -0.04em; color: #E5B91A">Let’s work<br>together</h1>
-<p style="max-width: 52ch; margin: 0 0 32px; font-size: 19px; line-height: 1.7">Lighting and Compositing Artist focused on mood, visual storytelling, and cinematic impact. Looking for a junior position.</p>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding: 16px 0; border-top: 1px solid #333"><span style="color: #a3a3a3">Email</span><a href="mailto:humberto.ferrer.bernal@gmail.com" style="overflow-wrap: anywhere">humberto.ferrer.bernal@gmail.com</a></div><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding: 16px 0; border-top: 1px solid #333"><span style="color: #a3a3a3">Phone</span><a href="tel:+34644755446">+34 644 755 446</a></div><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding: 16px 0; border-top: 1px solid #333"><span style="color: #a3a3a3">LinkedIn</span><a href="https://www.linkedin.com/in/humberto-ferrer-bernal/" target="_blank">humberto-ferrer-bernal</a></div><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding: 16px 0; border-top: 1px solid #333"><span style="color: #a3a3a3">ArtStation</span><a href="http://artstation.com/humbfbx" target="_blank">humbfbx</a></div><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding: 16px 0; border-top: 1px solid #333"><span style="color: #a3a3a3">Tools</span><span>Maya, Nuke, Arnold</span></div>
-<a href="https://humbertoferrerbernal.github.io/CV_Humberto_Ferrer.pdf" target="_blank" style="display: inline-block; margin-top: 24px; background: #E5B91A; color: #000; padding: 16px 28px; font-weight: 800; text-decoration: none">Open my CV</a>
-</div>
-</section>
-</div>
-<footer style="padding: 32px">
-<div data-if="home" hidden>
-<p style="margin: 64px 0 12px; font-size: 18px; color: #a3a3a3">Looking for a junior lighting and compositing position.</p>
-<a href="mailto:humberto.ferrer.bernal@gmail.com" style="display: block; font-size: clamp(20px, 4.2vw, 56px); font-weight: 800; overflow-wrap: anywhere; text-decoration: none">humberto.ferrer.bernal@gmail.com</a>
-<a href="tel:+34644755446" style="display: block; margin-top: 8px; font-size: clamp(20px, 2.6vw, 34px); font-weight: 800; color: #E5B91A; text-decoration: none">+34 644 755 446</a>
-<div style="display: flex; flex-wrap: wrap; gap: 32px; margin-top: 24px; font-weight: 600"><a href="https://www.linkedin.com/in/humberto-ferrer-bernal/" target="_blank">LinkedIn</a><a href="http://artstation.com/humbfbx" target="_blank">ArtStation</a></div>
-</div>
-<p style="margin: 64px 0 0; padding-top: 24px; border-top: 1px solid #333; text-align: center; font-size: 13px; color: #a3a3a3">© 2026 Humberto Ferrer - All rights reserved.</p>
-</footer>
-<div data-if="zoomed" hidden>
-<div id="viewer" tabindex="-1" style="position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; outline: none; overscroll-behavior: contain">
-<button data-act="close" aria-label="Close" style="position: absolute; inset: 0; border: 0; padding: 0; cursor: zoom-out; background: rgba(0,0,0,0.25); backdrop-filter: blur(28px) saturate(1.5) brightness(0.8); -webkit-backdrop-filter: blur(28px) saturate(1.5) brightness(0.8)"></button>
-<img id="big" alt="Enlarged still" style="position: relative; max-width: 88%; max-height: 82%; object-fit: contain; box-shadow: 0 30px 90px rgba(0,0,0,0.6)">
-</div>
-</div>
-</div>
-
+<header><a class="logo" href="#">HUMBERTO FERRER</a><button id="burger" aria-label="Menú">☰</button>
+<nav><div class="drop"><button id="works">Works ▾</button><div class="menu"></div></div><a href="#reel">Showreel</a><a href="#stills">Stills</a><a href="#contact">Contact</a></nav></header>
+<main></main>
+<footer class="wrap" style="max-width:1600px"><div id="foot" style="margin-top:96px"><p style="color:#a3a3a3;margin-bottom:12px">Looking for a junior lighting and compositing position.</p>
+<span class="mail copy" data-copy="mail" role="button" tabindex="0">humberto.ferrer.bernal@gmail.com</span><span class="tel copy" data-copy="tel" role="button" tabindex="0">+34 644 755 446</span>
+<div class="links"><a href="https://www.linkedin.com/in/humberto-ferrer-bernal/" target="_blank">LinkedIn</a><a href="http://artstation.com/humbfbx" target="_blank">ArtStation</a></div></div>
+<p class="legal">© 2026 Humberto Ferrer - All rights reserved.</p></footer>
+<div id="view"><figure><h3 id="vt"></h3><img id="vi" src="data:," alt=""><aside><h4>Software</h4><p id="vs"></p><h4>Información</h4><p id="vd"></p></aside></figure></div>
+<div id="tip" role="status"></div>
 <script>
-const $=(q)=>document.querySelector(q), all=(q)=>document.querySelectorAll(q);
-const titles={nolife:'No Life',sendokai:'Sendokai',contact:'Contact',reel:'Showreel',work:'Works',stills:'Stills'};
-let menu=false;
-const show=(k,on)=>all(`[data-if="${k}"]`).forEach(e=>e.hidden=!on);
-function setMenu(on){menu=on;show('menu',on);$('#works').setAttribute('aria-expanded',on);}
-function lock(on){document.documentElement.style.overflow=document.body.style.overflow=on?'hidden':'';}
-function shut(){show('zoomed',false);lock(false);}
-function render(){
-  const h=location.hash.slice(1), isNl=h==='nolife', isSk=h==='sendokai', about=h==='contact', reel=h==='reel';
-  const home=!isNl&&!isSk&&!about;
-  shut(); setMenu(false);
-  Object.entries({home,isNl,isSk,about,reel,still:!reel}).forEach(([k,v])=>show(k,v));
-  const f=$('#reel'), src=reel?'https://player.vimeo.com/video/1227875291?autoplay=1':'about:blank';
-  if(f.getAttribute('src')!==src) f.setAttribute('src',src);
-  document.title=(titles[h]?titles[h]+' | ':'')+'Humberto Ferrer';
-  const el=(h==='work'||h==='stills')&&document.getElementById(h);
-  if(el) el.scrollIntoView(); else window.scrollTo(0,0);
-}
-const routes={goTop:'',goWork:'work',goStills:'stills',goNl:'nolife',goSk:'sendokai',goAbout:'contact',goReel:'reel'};
-document.addEventListener('click',(e)=>{
-  const b=e.target.closest('[data-act]'); const a=b&&b.dataset.act;
-  if(a!=='toggle'&&menu) setMenu(false);
-  if(!a) return;
-  if(a==='toggle') setMenu(!menu);
-  else if(a==='close') shut();
-  else if(a.startsWith('open_')){const img=b.querySelector('img');$('#big').src=img.currentSrc||img.src;show('zoomed',true);lock(true);}
-  else if(location.hash.slice(1)===routes[a]) render();
-  else location.hash=routes[a];
-});
-document.addEventListener('keydown',(e)=>{if(e.key==='Escape'){shut();setMenu(false);}});
+const BIO={nl:"Lighting Lead responsible of final look and workflow optimization throughout the project. Developed master lighting setups for interior, exterior, and underwater sequences, creating an efficient pipeline for teamwide collaboration. Built custom tools for underwater lighting simulation and scene setup automation, reducing iteration times. Enhanced final compositions through volumetric effects and color grading, helping define the project's visual style and atmosphere.",sk:"Tasked with shaping the visual mood across several episodes, I developed master lighting setups that faithfully translated the directors' color keys into the 3D environment. A key focus was maintaining strict shot-to-shot consistency while preserving the show's signature friendly, cartoon aesthetic characterized by vibrant colors, rich atmospheres, and strong rim lights. A major part of the process also involved managing the in-house render farm, maximizing its capacity, and actively troubleshooting render errors as they arose to keep production moving smoothly."};
+const MAIL='humberto.ferrer.bernal@gmail.com', TEL='+34 644 755 446';
+const VIMEO='https://player.vimeo.com/video/1227875291?autoplay=1';
+const $=q=>document.querySelector(q);
+let data, stills=[];
+const isSk=p=>/sendokai/i.test(p.title);
+const name=p=>isSk(p)?'Desafío Champions SENDOKAI':p.title;
+const slug=p=>'p-'+encodeURIComponent(p.title);
+const img=(src,alt,cls='')=>`<img class="${cls}" src="${src}" alt="${alt}" onerror="this.onerror=null;this.src=this.src.replace('.png','.jpg')">`;
+const bio=p=>p.title.includes('NO LIFE')?BIO.nl:isSk(p)?BIO.sk:(p.desc||'');
+const card=p=>`<a class="card" href="#${slug(p)}">${img(p.image,name(p))}<b>${name(p)}</b><span>${(p.roles||[]).join(', ')}</span></a>`;
+const still=s=>`<button data-i="${stills.push(s)-1}" aria-label="Ampliar ${s.title}">${img(s.image,s.title)}</button>`;
+function rows(list,pattern){let h='',i=0,n=0;while(i<list.length){const k=pattern[n++%pattern.length];h+=`<div class="row fx">${list.slice(i,i+k).map(still).join('')}</div>`;i+=k;}return h;}
+const projects=()=>data.projects.filter(p=>!p.title.startsWith('Proyecto 0'));
+function home(){return `<div class="home">
+<div class="hero" id="hero">
+<div class="layer photo">${img('PIC_Showreel_Miniatura.png','Showreel')}<div class="bar"><h1 class="big">Lighting &amp;<br>Compositing</h1><button class="btn" data-play>Play showreel</button></div></div>
+<div class="layer player"><iframe id="glow" title="" tabindex="-1" aria-hidden="true" allow="autoplay"></iframe><iframe id="reel" title="Showreel" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe><button class="btn" data-stop>Return</button></div>
+</div>
+<section class="wrap gap" id="work"><h2 class="fx">Selected work</h2><div class="cards fx">${projects().map(card).join('')}</div></section>
+<section class="wrap gap" id="stills"><h2 class="fx">Stills</h2>${rows(data.gallery,[2,1])}</section></div>`;}
+function project(p){const list=projects(), next=list[(list.indexOf(p)+1)%list.length];
+let top=`<img class="cover" data-i="${stills.push({title:name(p),image:p.image})-1}" src="${p.image}" alt="${name(p)}" onerror="this.onerror=null;this.src=this.src.replace('.png','.jpg')">`, extra='';
+if(isSk(p)){top=`<iframe title="Sendokai" src="https://www.youtube.com/embed/fwHFyvh3dgo" allowfullscreen style="display:block;width:100%;height:min(58vh,56vw);border:0"></iframe>`;
+extra=`<section class="wrap gap">${rows([1,2,3,4].map(i=>({title:'Sendokai '+i,image:`PIC_Sendokai_0${i}.png`})),[2])}</section>`;}
+return `<div class="wrap" style="padding-top:24px">${top}<div class="info"><div><h1>${name(p)}</h1><ul>${(p.roles||[]).map(r=>`<li>${r}</li>`).join('')}</ul></div><p>${bio(p)}</p></div></div>${extra}
+${next!==p?`<section class="wrap gap"><div class="next"><h2>Watch next work</h2>${card(next)}</div></section>`:''}
+<section class="wrap gap"><h2>Stills</h2>${rows(data.gallery,[2,1])}</section>`;}
+const line=(a,b)=>`<div class="line"><span>${a}</span>${b}</div>`;
+function contact(){return `<section class="wrap contact"><div><h1>Let’s work<br>together</h1><p style="max-width:52ch;margin-bottom:32px;font-size:19px">Lighting and Compositing Artist focused on mood, visual storytelling, and cinematic impact. Looking for a junior position.</p>
+${line('Email',`<span class="copy" data-copy="mail" role="button" tabindex="0">${MAIL}</span>`)}${line('Phone',`<span class="copy" data-copy="tel" role="button" tabindex="0">${TEL}</span>`)}${line('LinkedIn','<a href="https://www.linkedin.com/in/humberto-ferrer-bernal/" target="_blank">humberto-ferrer-bernal</a>')}${line('ArtStation','<a href="http://artstation.com/humbfbx" target="_blank">humbfbx</a>')}${line('Tools','<span>Maya, Nuke, Arnold</span>')}
+<a class="btn" style="margin-top:24px" href="CV_Humberto_Ferrer.pdf" target="_blank">Open my CV</a></div>${img('PIC_Contact_Portrait.png','Humberto Ferrer')}</section>`;}
+function lock(on){document.documentElement.style.overflow=on?'hidden':'';}
+function shut(){$('#view').classList.remove('on');lock(false);}
+function open(i){const s=stills[i];$('#vt').textContent=s.title;const im=$('#vi');im.onerror=()=>{im.onerror=null;im.src=s.image.replace('.png','.jpg')};im.src=s.image;im.alt=s.title;
+$('#vs').textContent=s.software||'[Programas utilizados]';$('#vd').textContent=s.info||'[Información sobre el plano]';$('#view').classList.add('on');lock(true);}
+let timer;
+function play(on){const h=$('#hero');if(!h)return;clearTimeout(timer);h.classList.toggle('playing',on);
+const set=()=>{$('#reel').src=on?VIMEO:'about:blank';$('#glow').src=on?VIMEO+'&background=1&muted=1':'about:blank';};
+if(on)set();else timer=setTimeout(set,900);}
+function copy(kind,e){const t=kind==='mail'?MAIL:TEL;navigator.clipboard.writeText(t).then(()=>{const tip=$('#tip'),r=e.target.getBoundingClientRect();tip.textContent=kind==='mail'?'Email copiado':'Teléfono copiado';tip.style.left=r.left+'px';tip.style.top=(r.top-32)+'px';tip.style.opacity=1;setTimeout(()=>tip.style.opacity=0,1500);});}
+function render(){if(!data)return;const h=location.hash.slice(1);shut();stills=[];
+const p=projects().find(x=>slug(x)===h);
+$('main').innerHTML=p?project(p):h==='contact'?contact():home();
+$('#foot').hidden=!!p||h==='contact';
+document.querySelectorAll('.row img').forEach(im=>{const f=()=>{if(im.naturalHeight)im.parentElement.style.flexGrow=im.naturalWidth/im.naturalHeight};im.addEventListener('load',f);f();});
+document.title=(p?name(p)+' | ':h==='contact'?'Contact | ':'')+'Humberto Ferrer';
+const el=(h==='work'||h==='stills'||h==='reel')&&document.getElementById(h==='reel'?'hero':h);
+window.scrollTo(0,0);if(el&&h!=='reel')el.scrollIntoView();if(h==='reel')play(true);}
+document.addEventListener('click',e=>{const t=e.target, c=s=>t.closest(s);
+if(c('#burger')){$('header').classList.toggle('open');return;}
+$('.drop').classList.toggle('open',!!c('#works')&&!$('.drop').classList.contains('open'));
+if(!c('#works'))$('header').classList.remove('open');
+const a=c('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();render();}
+if(c('[data-play]'))play(true);
+if(c('[data-stop]')){play(false);if(location.hash==='#reel')history.replaceState(null,'',location.pathname);}
+if(c('[data-copy]'))copy(c('[data-copy]').dataset.copy,e);
+if(c('[data-i]'))open(c('[data-i]').dataset.i);
+else if(t.id==='view'||t.tagName==='FIGURE')shut();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')shut();if(e.key==='Enter'&&e.target.dataset.copy)copy(e.target.dataset.copy,e);});
 window.addEventListener('hashchange',render);
-render();
+fetch('data.json').then(r=>r.json()).then(d=>{data=d;$('.menu').innerHTML=projects().map(p=>`<a href="#${slug(p)}">${name(p)}</a>`).join('');render();})
+.catch(e=>{console.error(e);$('main').innerHTML='<p class="wrap" style="padding-top:48px">No se ha podido cargar data.json. Abre la web desde GitHub o un servidor local.</p>';});
 </script>
 </body>
 </html>
