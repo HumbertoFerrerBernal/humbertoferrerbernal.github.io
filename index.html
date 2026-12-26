@@ -7,13 +7,13 @@
 <link rel="icon" type="image/png" href="PIC_Logo.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
 <style>
-:root{--y:#E5B91A;--m:clamp(20px,7vw,140px);--h:max(480px,calc(100svh - 67px))}
+:root{--y:#E5B91A;--m:32px;--h:max(480px,calc(100svh - 67px))}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#000;color:#fff;font-family:Archivo,sans-serif;line-height:1.5}
 a{color:#fff;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 nav a:hover,nav button:hover,.links a:hover{color:var(--y)}
 h2{color:var(--y);font-size:24px;margin-bottom:24px}
-.wrap{max-width:1600px;margin:0 auto;padding:0 var(--m)}
+.wrap{padding:0 var(--m)}
 header{position:sticky;top:0;z-index:10;background:#000;border-bottom:2px solid var(--y);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px var(--m);min-height:67px}
 .logo{color:var(--y);font-weight:800;font-size:clamp(18px,5vw,24px)}
 nav{display:flex;gap:28px;align-items:center;font-weight:600;font-size:15px}nav a,nav button{padding:12px 0}
@@ -68,7 +68,7 @@ figure{grid-template-columns:1fr}
 <header><a class="logo" href="#">HUMBERTO FERRER</a><button id="burger" aria-label="Menú">☰</button>
 <nav><div class="drop"><button id="works">Works ▾</button><div class="menu"></div></div><a href="#reel">Showreel</a><a href="#stills">Stills</a><a href="#contact">Contact</a></nav></header>
 <main></main>
-<footer class="wrap" style="max-width:1600px"><div id="foot" style="margin-top:96px"><p style="color:#a3a3a3;margin-bottom:12px">Looking for a junior lighting and compositing position.</p>
+<footer class="wrap"><div id="foot" style="margin-top:96px"><p style="color:#a3a3a3;margin-bottom:12px">Looking for a junior lighting and compositing position.</p>
 <span class="mail copy" data-copy="mail" role="button" tabindex="0">humberto.ferrer.bernal@gmail.com</span><span class="tel copy" data-copy="tel" role="button" tabindex="0">+34 644 755 446</span>
 <div class="links"><a href="https://www.linkedin.com/in/humberto-ferrer-bernal/" target="_blank">LinkedIn</a><a href="http://artstation.com/humbfbx" target="_blank">ArtStation</a></div></div>
 <p class="legal">© 2026 Humberto Ferrer - All rights reserved.</p></footer>
@@ -100,7 +100,7 @@ function project(p){const list=projects(), next=list[(list.indexOf(p)+1)%list.le
 let top=`<img class="cover" data-i="${stills.push({title:name(p),image:p.image})-1}" src="${p.image}" alt="${name(p)}" onerror="this.onerror=null;this.src=this.src.replace('.png','.jpg')">`, extra='';
 if(isSk(p)){top=`<iframe title="Sendokai" src="https://www.youtube.com/embed/fwHFyvh3dgo" allowfullscreen style="display:block;width:100%;height:min(58vh,56vw);border:0"></iframe>`;
 extra=`<section class="wrap gap">${rows([1,2,3,4].map(i=>({title:'Sendokai '+i,image:`PIC_Sendokai_0${i}.png`})),[2])}</section>`;}
-return `<div class="wrap" style="padding-top:24px">${top}<div class="info"><div><h1>${name(p)}</h1><ul>${(p.roles||[]).map(r=>`<li>${r}</li>`).join('')}</ul></div><p>${bio(p)}</p></div></div>${extra}
+return `${top}<div class="wrap"><div class="info"><div><h1>${name(p)}</h1><ul>${(p.roles||[]).map(r=>`<li>${r}</li>`).join('')}</ul></div><p>${bio(p)}</p></div></div>${extra}
 ${next!==p?`<section class="wrap gap"><div class="next"><h2>Watch next work</h2>${card(next)}</div></section>`:''}
 <section class="wrap gap"><h2>Stills</h2>${rows(data.gallery,[2,1])}</section>`;}
 const line=(a,b)=>`<div class="line"><span>${a}</span>${b}</div>`;
