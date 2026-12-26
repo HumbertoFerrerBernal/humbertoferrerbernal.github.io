@@ -74,17 +74,31 @@ figure{grid-template-columns:1fr}
 .contact{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 32px;align-items:start}
 .contact .rows{grid-column:1/-1}.contact>img{width:170px;height:170px;border-radius:50%;object-fit:cover}
 @media (max-width:768px){.home .hero{--h:70svh;height:70svh}.thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}.shots{grid-template-columns:1fr}.contact>img{width:96px;height:96px;grid-row:1;grid-column:2}.contact .intro{grid-column:1/-1;grid-row:2}}
+
+.home .hero{--h:max(300px,calc(86svh - 67px))}
+.cover{height:min(70vh,62vw)}.hero.sk{--h:max(300px,min(70vh,62vw))}
+.contact{padding-left:clamp(24px,12vw,240px);padding-right:clamp(24px,12vw,240px)}
+.layer{transition:opacity .6s,visibility .6s;will-change:opacity}
+.player canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.45}
+.home #reel,.sk #reel{inset:0;left:0;top:0;width:100%;height:100%;translate:none;aspect-ratio:auto;opacity:0;transition:opacity .4s}
+#reel.ready{opacity:1!important}
+.player .btn{z-index:2}
+#view{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(0,0,0,.6);transition:opacity .25s,visibility .25s}
+.copy{cursor:pointer;position:relative}.mail.copy,.tel.copy{width:fit-content;max-width:100%}
+@media (hover:hover){.copy:hover::after{content:"Click to copy";position:absolute;right:0;bottom:100%;background:var(--y);color:#000;font:800 12px Archivo,sans-serif;padding:4px 8px;white-space:nowrap;pointer-events:none}}
+@media (max-height:500px){.home .hero{--h:calc(100svh - 67px);height:var(--h)}h1.big{font-size:34px}.bar{bottom:12px}}
+@media (max-width:768px){.cover{height:auto;aspect-ratio:4/3}.hero.sk{--h:75vw}}
 </style>
 </head>
 <body>
-<header><a class="logo" href="#">HUMBERTO FERRER</a><button id="burger" aria-label="Menú">☰</button>
-<nav><div class="drop"><button id="works">Works ▾</button><div class="menu"></div></div><a href="#reel">Showreel</a><a href="#stills">Stills</a><a href="#contact">Contact</a></nav></header>
+<header><a class="logo" href="#">HUMBERTO FERRER</a><button id="burger" aria-label="Menu">☰</button>
+<nav><div class="drop"><button id="works" aria-expanded="false">Works ▾</button><div class="menu"></div></div><a href="#reel">Showreel</a><a href="#stills">Stills</a><a href="#contact">Contact</a></nav></header>
 <main></main>
 <footer class="wrap"><div id="foot" style="margin-top:96px"><p style="color:#a3a3a3;margin-bottom:12px">Looking for a junior lighting and compositing position.</p>
 <span class="mail copy" data-copy="mail" role="button" tabindex="0">humberto.ferrer.bernal@gmail.com</span><span class="tel copy" data-copy="tel" role="button" tabindex="0">+34 644 755 446</span>
 <div class="links"><a href="https://www.linkedin.com/in/humberto-ferrer-bernal/" target="_blank">LinkedIn</a><a href="http://artstation.com/humbfbx" target="_blank">ArtStation</a></div></div>
 <p class="legal">© 2026 Humberto Ferrer - All rights reserved.</p></footer>
-<div id="view"><figure><h3 id="vt"></h3><img id="vi" src="data:," alt=""><aside><h4>Software</h4><p id="vs"></p><h4>Información</h4><p id="vd"></p></aside></figure></div>
+<div id="view"><figure><h3 id="vt"></h3><img id="vi" src="data:," alt=""><aside><h4>Software</h4><p id="vs"></p><h4>About this shot</h4><p id="vd"></p></aside></figure></div>
 <div id="tip" role="status"></div>
 <script>
 const BIO={nl:"Lighting Lead responsible of final look and workflow optimization throughout the project. Developed master lighting setups for interior, exterior, and underwater sequences, creating an efficient pipeline for teamwide collaboration. Built custom tools for underwater lighting simulation and scene setup automation, reducing iteration times. Enhanced final compositions through volumetric effects and color grading, helping define the project's visual style and atmosphere.",sk:"Tasked with shaping the visual mood across several episodes, I developed master lighting setups that faithfully translated the directors' color keys into the 3D environment. A key focus was maintaining strict shot-to-shot consistency while preserving the show's signature friendly, cartoon aesthetic characterized by vibrant colors, rich atmospheres, and strong rim lights. A major part of the process also involved managing the in-house render farm, maximizing its capacity, and actively troubleshooting render errors as they arose to keep production moving smoothly."};
@@ -95,24 +109,25 @@ let data, stills=[];
 const isSk=p=>/sendokai/i.test(p.title);
 const name=p=>isSk(p)?'Desafío Champions SENDOKAI':p.title;
 const slug=p=>'p-'+encodeURIComponent(p.title);
-const img=(src,alt,cls='')=>`<img class="${cls}" src="${src}" alt="${alt}" onerror="this.onerror=null;this.src=this.src.replace('.png','.jpg')">`;
+const jpg=src=>src.replace('.png','.jpg');
+const img=(src,alt,cls='',lazy=true)=>`<img class="${cls}" ${lazy?'loading="lazy"':''} decoding="async" src="${jpg(src)}" alt="${alt}" onerror="this.onerror=null;this.src='${src}'">`;
 const bio=p=>p.title.includes('NO LIFE')?BIO.nl:isSk(p)?BIO.sk:(p.desc||'');
 const card=p=>`<a class="card" href="#${slug(p)}">${img(p.image,name(p))}<b>${name(p)}</b><span>${(p.roles||[]).join(', ')}</span></a>`;
-const still=s=>`<button data-i="${stills.push(s)-1}" aria-label="Ampliar ${s.title}">${img(s.image,s.title)}</button>`;
+const still=s=>`<button data-i="${stills.push(s)-1}" aria-label="Enlarge ${s.title}">${img(s.image,s.title)}</button>`;
 function rows(list,pattern){let h='',i=0,n=0;while(i<list.length){const k=pattern[n++%pattern.length];h+=`<div class="row fx">${list.slice(i,i+k).map(still).join('')}</div>`;i+=k;}return h;}
 const projects=()=>data.projects.filter(p=>!p.title.startsWith('Proyecto 0'));
 function home(){return `<div class="home">
 <div class="hero" id="hero">
-<div class="layer photo">${img('PIC_Showreel_Miniatura.png','Showreel')}<div class="bar"><h1 class="big">Lighting &amp;<br>Compositing</h1><button class="btn" data-play>Play showreel</button></div></div>
-<div class="layer player"><iframe id="glow" title="" tabindex="-1" aria-hidden="true" allow="autoplay"></iframe><iframe id="reel" title="Showreel" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe><button class="btn" data-stop>Return</button></div>
+<div class="layer photo">${img('PIC_Showreel_Miniatura.png','Showreel','',false)}<div class="bar"><h1 class="big">Lighting &amp;<br>Compositing</h1><button class="btn" data-play>Play showreel</button></div></div>
+<div class="layer player"><canvas width="48" height="20" aria-hidden="true"></canvas><iframe id="reel" title="Showreel" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe><button class="btn" data-stop>Return</button></div>
 </div>
 <section class="wrap gap" id="work"><h2 class="fx">Selected work</h2><div class="cards fx">${projects().map(card).join('')}</div></section>
 <section class="wrap gap" id="stills"><h2 class="fx">Stills</h2>${rows(data.gallery,[2,1])}</section></div>`;}
 function project(p){const list=projects(), next=list[(list.indexOf(p)+1)%list.length];
 let top=img(p.image,name(p),'cover'), extra='';
-if(isSk(p)){top=`<div class="hero sk" id="hero" data-video="https://www.youtube.com/embed/fwHFyvh3dgo?autoplay=1">
-<div class="layer photo">${img(p.image,name(p))}<div class="bar"><button class="btn" data-play>Play showreel</button></div></div>
-<div class="layer player"><iframe id="reel" title="Sendokai" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe><button class="btn" data-stop>Return</button></div></div>`;
+if(isSk(p)){top=`<div class="hero sk" id="hero" data-video="https://www.youtube.com/embed/fwHFyvh3dgo?autoplay=1&enablejsapi=1">
+<div class="layer photo">${img(p.image,name(p))}<div class="bar"><button class="btn" data-play>Play video</button></div></div>
+<div class="layer player"><canvas width="48" height="20" aria-hidden="true"></canvas><iframe id="reel" title="Sendokai" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe><button class="btn" data-stop>Return</button></div></div>`;
 extra=`<section class="wrap gap"><div class="shots">${[1,2,3,4].map(i=>img(`PIC_Sendokai_0${i}.png`,'Sendokai '+i)).join('')}</div></section>`;}
 return `${top}<div class="wrap"><div class="info"><div><h1>${name(p)}</h1><ul>${(p.roles||[]).map(r=>`<li>${r}</li>`).join('')}</ul></div><p>${bio(p)}</p></div></div>${extra}
 ${next!==p?`<section class="wrap gap"><div class="next"><h2>Watch next work</h2>${card(next)}</div></section>`:''}
@@ -123,13 +138,17 @@ ${line('Email',`<span class="copy" data-copy="mail" role="button" tabindex="0">$
 <a class="btn" style="margin-top:24px" href="CV_Humberto_Ferrer.pdf" target="_blank">Open my CV</a></div></section>`;}
 function lock(on){document.documentElement.style.overflow=on?'hidden':'';}
 function shut(){$('#view').classList.remove('on');lock(false);}
-function open(i){const s=stills[i];$('#vt').textContent=s.title;const im=$('#vi');im.onerror=()=>{im.onerror=null;im.src=s.image.replace('.png','.jpg')};im.src=s.image;im.alt=s.title;
-$('#vs').textContent=s.software||'[Programas utilizados]';$('#vd').textContent=s.info||'[Información sobre el plano]';$('#view').classList.add('on');lock(true);}
-let timer;
-function play(on){const h=$('#hero');if(!h)return;clearTimeout(timer);h.classList.toggle('playing',on);
-const set=()=>{$('#reel').src=on?(h.dataset.video||VIMEO):'about:blank';const g=$('#glow');if(g)g.src=on?VIMEO+'&background=1&muted=1':'about:blank';};
-if(on)set();else timer=setTimeout(set,900);}
-function copy(kind,e){const t=kind==='mail'?MAIL:TEL;navigator.clipboard.writeText(t).then(()=>{const tip=$('#tip'),r=e.target.getBoundingClientRect();tip.textContent=kind==='mail'?'Email copiado':'Teléfono copiado';tip.style.left=r.left+'px';tip.style.top=(r.top-32)+'px';tip.style.opacity=1;setTimeout(()=>tip.style.opacity=0,1500);});}
+function open(i){const s=stills[i];$('#vt').textContent=s.title;const im=$('#vi');im.onerror=()=>{im.onerror=null;im.src=s.image};im.src=jpg(s.image);const hq=new Image();current=s.image;hq.onload=()=>{if(current===s.image){im.onerror=null;im.src=s.image;}};hq.src=s.image;im.alt=s.title;
+$('#vs').textContent=s.software||'[Software used]';$('#vd').textContent=s.info||'[Shot notes]';$('#view').classList.add('on');lock(true);}
+let timer, current;
+function play(on){const h=$('#hero');if(!h)return;clearTimeout(timer);const f=$('#reel');
+if(on){const c=h.querySelector('canvas'),p=h.querySelector('.photo img');if(c&&p.complete&&p.naturalWidth)c.getContext('2d').drawImage(p,0,0,c.width,c.height);}
+h.classList.toggle('playing',on);f.classList.remove('ready');
+timer=setTimeout(()=>{if(!on){f.src='about:blank';return;}f.onload=()=>f.classList.add('ready');f.src=h.dataset.video||VIMEO;watch.observe(h);},650);}
+const watch=new IntersectionObserver(([e])=>{const f=$('#reel');if(!f||e.intersectionRatio>.25)return;
+f.contentWindow.postMessage(JSON.stringify(f.src.includes('youtube')?{event:'command',func:'pauseVideo',args:[]}:{method:'pause'}),'*');},{threshold:[0,.25,.5]});
+function menu(on){$('.drop').classList.toggle('open',on);$('#works').setAttribute('aria-expanded',on);}
+function copy(kind,e){const t=kind==='mail'?MAIL:TEL;navigator.clipboard.writeText(t).then(()=>{const tip=$('#tip'),r=e.target.getBoundingClientRect();tip.textContent=kind==='mail'?'Email copied':'Phone copied';tip.style.left=r.left+'px';tip.style.top=(r.top-32)+'px';tip.style.opacity=1;setTimeout(()=>tip.style.opacity=0,1500);});}
 function render(){if(!data)return;const h=location.hash.slice(1);shut();stills=[];
 const p=projects().find(x=>slug(x)===h);
 $('main').innerHTML=p?project(p):h==='contact'?contact():home();
@@ -140,7 +159,7 @@ const el=(h==='work'||h==='stills'||h==='reel')&&document.getElementById(h==='re
 window.scrollTo(0,0);if(el&&h!=='reel')el.scrollIntoView();if(h==='reel')play(true);}
 document.addEventListener('click',e=>{const t=e.target, c=s=>t.closest(s);
 if(c('#burger')){$('header').classList.toggle('open');return;}
-$('.drop').classList.toggle('open',!!c('#works')&&!$('.drop').classList.contains('open'));
+menu(!!c('#works')&&!$('.drop').classList.contains('open'));
 if(!c('#works'))$('header').classList.remove('open');
 const a=c('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();render();}
 if(c('[data-play]'))play(true);
@@ -148,10 +167,10 @@ if(c('[data-stop]')){play(false);if(location.hash==='#reel')history.replaceState
 if(c('[data-copy]'))copy(c('[data-copy]').dataset.copy,e);
 if(c('[data-i]'))open(c('[data-i]').dataset.i);
 else if(t.id==='view'||t.tagName==='FIGURE')shut();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')shut();if(e.key==='Enter'&&e.target.dataset.copy)copy(e.target.dataset.copy,e);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){shut();menu(false);$('header').classList.remove('open');}if(e.key==='Enter'&&e.target.dataset.copy)copy(e.target.dataset.copy,e);});
 window.addEventListener('hashchange',render);
 fetch('data.json').then(r=>r.json()).then(d=>{data=d;$('.menu').innerHTML=projects().map(p=>`<a href="#${slug(p)}">${name(p)}</a>`).join('');render();})
-.catch(e=>{console.error(e);$('main').innerHTML='<p class="wrap" style="padding-top:48px">No se ha podido cargar data.json. Abre la web desde GitHub o un servidor local.</p>';});
+.catch(e=>{console.error(e);$('main').innerHTML='<p class="wrap" style="padding-top:48px">The projects could not be loaded. Please reload the page.</p>';});
 </script>
 </body>
 </html>
