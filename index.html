@@ -98,13 +98,14 @@ header .logo{margin-right:auto}.logo{white-space:nowrap}@media (max-width:768px)
 figure{--w:min(100vw - 2 * var(--m) - 292px,70vh * var(--r,1.78));grid-template-columns:var(--w) 260px;width:auto;margin:auto;align-items:start}figure img{width:100%;height:auto;max-height:none}
 @media (max-width:768px){.thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}figure{--w:min(100vw - 2 * var(--m),70vh * var(--r,1.78));grid-template-columns:var(--w)}}
 
-.home .hero{--h:max(300px,calc(74svh - 67px))}
+.home .hero{--h:max(300px,calc(82svh - 67px))}
 #work.gap{margin-top:24px}#work h2{margin-bottom:12px}#work h2{font-size:clamp(28px,3.4vw,44px)}
-#stills h2{font-size:20px}
+#stills h2{font-size:clamp(28px,3.4vw,44px)}
+#work .card b{font-size:clamp(28px,3.4vw,44px);line-height:1.1}
 .thumbs{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}
 .next .card{max-width:820px}
 #lang{font-weight:800;font-size:13px;padding:8px 6px;color:#777;white-space:nowrap}#lang b{color:var(--y)}
-@media (max-width:768px){.home .hero{--h:62svh;height:var(--h)}.thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}.home .row{flex-direction:row;flex-wrap:wrap}.home .row button{width:auto;flex-basis:calc(50% - 4px);flex-grow:1!important}}
+@media (max-width:768px){.home .hero{--h:70svh;height:var(--h)}.thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-height:500px){.home .hero{--h:calc(88svh - 67px);height:var(--h)}}
 </style>
 </head>
@@ -144,7 +145,7 @@ function home(){return `<div class="home">
 <div class="layer player"><canvas width="48" height="20" aria-hidden="true"></canvas><iframe id="reel" title="Showreel" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe><button class="btn" data-stop>${t('Return','Volver')}</button><div class="spin" role="status" aria-label="Loading"></div></div>
 </div>
 <section class="wrap gap" id="work"><h2>${t('Selected work','Trabajos destacados')}</h2><div class="cards">${projects().map(card).join('')}</div></section>
-<section class="wrap gap" id="stills"><h2 class="fx">Stills</h2>${rows(data.gallery,[3])}</section></div>`;}
+<section class="wrap gap" id="stills"><h2 class="fx">Stills</h2>${rows(data.gallery,[2,1])}</section></div>`;}
 function project(p){const list=projects(), next=list[(list.indexOf(p)+1)%list.length];
 let top=img(p.image,name(p),'cover'), extra='';
 if(isSk(p)){top=`<div class="hero sk" id="hero" data-video="https://www.youtube.com/embed/fwHFyvh3dgo?autoplay=1&enablejsapi=1">
